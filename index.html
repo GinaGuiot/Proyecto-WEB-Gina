@@ -6,112 +6,8 @@
 <title>CHROMA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#282828; --ink:#f2f0ec; --gray:#707070; --black:#000;
-  --c1:#ff9500; --c2:#dfff00; --c3:#00f51a; --c4:#087df5; --c5:#ef00d8; --c6:#ff080d;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-*,*::before,*::after{box-sizing:inherit}
-html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-size:1.125rem;line-height:1.5}
-
-/* logo: barras */
-.logo{display:flex;align-items:flex-end;gap:var(--gap);height:var(--lh)}
-.logo b{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;width:var(--w);height:100%;color:#000;font-weight:400;line-height:1;
-  font-size:calc(var(--w)*1.05);padding-bottom:calc(var(--w)*.02)}
-.logo b::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:calc(var(--h)*1%);
-  border-radius:calc(var(--w)*.28) calc(var(--w)*.28) calc(var(--w)*.04) calc(var(--w)*.04);
-  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 78%,#000),var(--c) 35%,color-mix(in srgb,var(--c) 88%,#fff))}
-.logo b:nth-child(1){--c:var(--c1);--h:46}
-.logo b:nth-child(2){--c:var(--c2);--h:60}
-.logo b:nth-child(3){--c:var(--c3);--h:90}
-.logo b:nth-child(4){--c:var(--c4);--h:58}
-.logo b:nth-child(5){--c:var(--c5);--h:46}
-.logo b:nth-child(6){--c:var(--c6);--h:34}
-.logo.big{--w:clamp(44px,10vw,118px);--gap:clamp(8px,2vw,24px);--lh:clamp(190px,34vw,400px)}
-.logo.big b::before{animation:grow var(--t) ease-in-out infinite;animation-delay:var(--d)}
-.logo.big b:nth-child(1){--t:3.6s;--d:-.4s}
-.logo.big b:nth-child(2){--t:4.2s;--d:-1.9s}
-.logo.big b:nth-child(3){--t:3.9s;--d:-.9s}
-.logo.big b:nth-child(4){--t:4.6s;--d:-2.7s}
-.logo.big b:nth-child(5){--t:3.4s;--d:-1.2s}
-.logo.big b:nth-child(6){--t:4.0s;--d:-3.1s}
-@keyframes grow{0%,100%{height:calc(var(--h)*1% - 7%)}50%{height:calc(var(--h)*1% + 7%)}}
-.logo.small{--w:9px;--gap:3px;--lh:34px}
-@media (prefers-reduced-motion:reduce){.logo.big b::before{animation:none}}
-
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:1rem;padding:.9rem clamp(1rem,4vw,3rem);background:var(--bg)}
-header a{display:flex;align-items:center;gap:.7rem;color:var(--ink);text-decoration:none}
-header a span{font-size:1.5rem;letter-spacing:.03em}
-header a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-
-.hero{min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:space-between;padding:2rem clamp(1rem,4vw,3rem) 2rem}
-.hero .logo{margin:auto auto 0}
-.intro{margin:2.25rem auto auto;max-width:34rem;text-align:center}
-.intro h1{margin:0 0 .6rem;font-weight:400;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15}
-.intro p{margin:0 0 1.5rem;color:#c9c6c0}
-.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--ink);color:#000;text-decoration:none;font-size:1.4rem;line-height:1;padding:.8rem 1.6rem;border-radius:999px;transition:background .2s}
-.btn:hover{background:var(--c1)}
-.btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.hero footer{display:flex;justify-content:space-between;color:#c9c6c0;font-size:1.05rem}
-
-section.comp{padding:3rem clamp(1rem,4vw,3rem) 4rem}
-.stage{position:relative;width:100%;height:min(78svh,720px);background:var(--black);border-radius:2rem;overflow:hidden}
-canvas{display:block;width:100%;height:100%}
-.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28rem);gap:1rem 3rem;margin-top:1.25rem}
-.cap h2{margin:0;font-weight:400;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.15}
-.cap p{margin:0;color:#c9c6c0}
-.cap small{display:block;margin-top:.5rem;color:var(--gray);font-size:.95rem}
-.key{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;margin-top:.75rem;font-size:.95rem;color:#c9c6c0}
-.key i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.4em}
-#tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--gray);border-radius:.9rem;padding:.6rem .85rem;font-size:1rem;line-height:1.35;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 14px));transition:opacity .12s}
-#tip b{display:block;font-weight:400;font-size:1.3rem}
-#tip i{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.4em}
-#tip em{display:block;color:var(--gray);font-size:.85rem}
-@media (max-width:700px){.cap{grid-template-columns:1fr}.stage{border-radius:1.25rem}}
-
-
-:root{--header-h:64px}
-html{scroll-padding-top:var(--header-h)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
-.visual-story{position:relative;height:440svh;padding:0;scroll-margin-top:var(--header-h)}
-.story-pin{position:sticky;top:var(--header-h);height:calc(100svh - var(--header-h));overflow:hidden;isolation:isolate;background:var(--bg)}
-.connections{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
-.connections path{fill:none;stroke:rgba(242,240,236,.48);stroke-width:1.2;stroke-dasharray:5 10;vector-effect:non-scaling-stroke}
-.connections circle{fill:var(--c2);filter:drop-shadow(0 0 7px var(--c2))}
-.visual-panel{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;pointer-events:none}
-.visual-panel canvas{width:100%;height:100%;pointer-events:none}
-.visual-panel.is-current canvas{pointer-events:auto;touch-action:pan-y}
-.overview-intro{position:absolute;top:clamp(1.3rem,5vh,3.5rem);left:clamp(1.2rem,5vw,5rem);z-index:20;max-width:34rem;pointer-events:none;transition:opacity .12s}
-.story-kicker{margin:0 0 .45rem;color:var(--c2);font-size:.85rem;letter-spacing:.13em;text-transform:uppercase}
-.overview-intro h2{margin:0;font-weight:400;font-style:italic;font-size:clamp(2rem,5vw,4.5rem);line-height:.98;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.overview-titles{position:absolute;left:5vw;right:5vw;bottom:3vh;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;pointer-events:none;transition:opacity .12s}
-.overview-titles span{font-size:clamp(.8rem,1.25vw,1.05rem);text-shadow:0 1px 10px rgba(0,0,0,.8)}
-.story-copy{position:absolute;left:clamp(1.2rem,5vw,5rem);bottom:clamp(4.6rem,9vh,7rem);z-index:20;max-width:min(32rem,88vw);pointer-events:none;opacity:0;text-shadow:0 2px 16px rgba(0,0,0,.75)}
-.story-copy h2{margin:.15rem 0 .55rem;font-weight:400;font-style:italic;font-size:clamp(2rem,5vw,4.5rem);line-height:1}
-.story-copy p:not(.story-kicker){margin:0;max-width:31rem;color:#f2f0ec;font-size:clamp(1rem,1.5vw,1.3rem)}
-.story-copy small{display:block;margin-top:.55rem;color:#c9c6c0;font-size:.9rem}
-.scroll-hint{position:absolute;right:clamp(1.2rem,5vw,5rem);bottom:clamp(1.2rem,3vh,2.5rem);z-index:21;display:flex;align-items:center;gap:.8rem;color:#c9c6c0;font-size:.78rem;letter-spacing:.13em;transition:opacity .12s}
-.scroll-hint i{font-size:1.4rem;font-style:normal;color:var(--c2)}
-#tip{z-index:4}
-@media(max-width:700px){
-  :root{--header-h:64px}
-  .visual-story{height:460svh}
-  .overview-intro{top:1.5rem;right:1.2rem}
-  .overview-intro h2{font-size:clamp(2rem,10vw,3.2rem)}
-  .overview-titles{left:.5rem;right:.5rem;bottom:1.4rem;gap:.25rem}
-  .overview-titles span{font-size:.72rem}
-  .story-copy{left:1.2rem;right:1.2rem;bottom:4.4rem;max-width:none}
-  .story-copy h2{font-size:2.5rem}
-  .story-copy p:not(.story-kicker){font-size:1rem}
-  .story-copy small{font-size:.78rem}
-  .scroll-hint{right:1.2rem;bottom:1rem;font-size:.68rem}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
@@ -140,22 +36,23 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
     </div>
     <svg class="connections" id="connections" aria-hidden="true">
       <path id="connector" d=""></path>
-      <circle id="connectorDot" r="4" cx="0" cy="0"></circle>
     </svg>
     <article class="visual-panel" data-panel="0">
       <canvas id="c1" role="img" aria-label="Círculos de colores que laten y orbitan despacio. Cada uno es un artista; al explorar uno se ve su nombre, género y minutos de escucha."></canvas>
       <div id="tip" role="status"></div>
     </article>
     <article class="visual-panel" data-panel="1">
-      <canvas id="c2" role="img" aria-label="Anillos concéntricos de muestra, uno por año de 2018 a 2026."></canvas>
+      <canvas id="c2" role="img" aria-label="Anillos concéntricos de muestra, uno por año de 2018 a 2026. Al explorar o tocar un anillo se abre la información de ese año."></canvas>
+      <div id="info2" role="status"></div>
     </article>
     <article class="visual-panel" data-panel="2">
-      <canvas id="c3" role="img" aria-label="Matriz de muestra de la actividad de escucha por día y hora."></canvas>
+      <canvas id="c3" role="img" aria-label="Seis círculos grandes de colores que flotan despacio, uno por género musical. Su tamaño muestra el tiempo de escucha y dentro llevan a sus artistas; al explorar uno se ven sus minutos."></canvas>
+      <div id="tip3" role="status"></div>
     </article>
     <div class="overview-titles" id="overviewTitles" aria-hidden="true">
       <span>01 · Universo de artistas</span>
       <span>02 · Anillos por año</span>
-      <span>03 · Ritmo semanal</span>
+      <span>03 · Géneros</span>
     </div>
     <div class="story-copy" id="storyCopy" aria-live="polite">
       <p class="story-kicker" id="storyNumber"></p>
@@ -168,235 +65,30 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
   </div>
 </section>
 
-<script>
-const G=["#ff9500","#dfff00","#00f51a","#087df5","#ef00d8","#ff080d"];
-const GN=["Género A","Género B","Género C","Género D","Género E","Género F"];
-const C={bg:"#000",ink:"#f2f0ec",gray:"#707070"};
-const TAU=Math.PI*2;
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const sm=x=>x*x*(3-2*x), cl=x=>Math.max(0,Math.min(1,x));
-document.getElementById("key").innerHTML=G.map((c,i)=>`<span><i style="background:${c}"></i>${GN[i]}</span>`).join("");
+<aside id="artist" role="dialog" aria-modal="true" aria-label="Historia de un artista" aria-hidden="true" inert>
+  <div class="a-story" id="aStory">
+    <div class="a-pin" id="aPin">
+      <button class="back" id="aBack" type="button">← Volver</button>
+      <div class="overview-intro" id="aIntro">
+        <p class="story-kicker">Mi trayectoria con este artista</p>
+        <h2 id="aName"></h2>
+        <p id="aGenre"></p>
+        <p id="aFacts"></p>
+      </div>
+      <article class="a-panel"><canvas id="d1" role="img" aria-label="Barras con los minutos escuchados de este artista en cada año, de 2018 a 2026."></canvas></article>
+      <article class="a-panel"><canvas id="d2" role="img" aria-label="Círculos con las cinco canciones más reproducidas de este artista; el tamaño indica las reproducciones."></canvas></article>
+      <article class="a-panel"><canvas id="d3" role="img" aria-label="Reloj circular de 24 horas que muestra a qué horas se escucha más a este artista."></canvas></article>
+      <div class="overview-titles" id="aTitles" aria-hidden="true"><span>01 · Mis años</span><span>02 · Canciones</span><span>03 · Horas</span></div>
+      <div class="story-copy" id="aCopy" aria-live="polite">
+        <p class="story-kicker" id="aNum"></p><h2 id="aTitle"></h2><p id="aDesc"></p><small id="aNote"></small>
+      </div>
+      <div class="scroll-hint" id="aHint"><span>SCROLL PARA DESPLEGAR</span><i aria-hidden="true">↓</i></div>
+    </div>
+  </div>
+</aside>
 
-function setup(id){
-  const cv=document.getElementById(id),ctx=cv.getContext("2d");
-  const o={cv,ctx,w:0,h:0};
-  const fit=()=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
-    o.w=w;o.h=h;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0)};
-  fit();new ResizeObserver(fit).observe(cv);return o;
-}
-
-/* LOOP 1 · universo de artistas (24 s) */
-const L1=setup("c1"),T1=24,R1=rng(7),tip=document.getElementById("tip");
-const arts=Array.from({length:36},()=>({m:Math.pow(R1(),2.2),g:Math.floor(R1()*6),k:1+Math.floor(R1()*3),p:R1()*TAU,ph:R1()*TAU,x:0,y:0,r:0}))
-  .sort((a,b)=>b.m-a.m);
-arts.forEach((a,i)=>{a.name="Artista "+String(i+1).padStart(2,"0");a.min=Math.round(90+a.m*4200)});
-let hover=-1;
-function draw1(t){
-  const {ctx,w,h}=L1;ctx.clearRect(0,0,w,h);
-  const s=Math.min(w,h),cx=w/2,cy=h/2,step=s*0.075;
-  arts.forEach((a,i)=>{
-    const rr=step*Math.sqrt(i+.6)*1.12,ang=i*2.39996;
-    const u=TAU*t/T1*a.k+a.p, dr=s*0.014;
-    a.x=cx+Math.cos(ang)*rr+Math.cos(u)*dr; a.y=cy+Math.sin(ang)*rr*.82+Math.sin(u)*dr;
-    a.r=(s*0.014+s*0.075*Math.sqrt(a.m))*(1+.05*Math.sin(TAU*t/T1*2+a.ph));
-    ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,TAU);ctx.fillStyle=G[a.g];
-    ctx.globalAlpha=(hover<0||hover===i)?.95:.35;ctx.fill();ctx.globalAlpha=1;
-    if(hover===i){ctx.lineWidth=2;ctx.strokeStyle=C.ink;ctx.stroke()}
-  });
-  if(hover>=0){const a=arts[hover];tip.style.left=a.x+"px";tip.style.top=(a.y-a.r)+"px"}
-}
-function pick(e){
-  const r=L1.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  let f=-1;arts.forEach((a,i)=>{if(Math.hypot(x-a.x,y-a.y)<=a.r+3)f=i});
-  if(f!==hover){hover=f;
-    if(f<0){tip.style.opacity=0}else{const a=arts[f];
-      tip.innerHTML=`<b>${a.name}</b><i style="background:${G[a.g]}"></i>${GN[a.g]}<br>${a.min.toLocaleString("es-ES")} min de escucha<em>ejemplo</em>`;
-      tip.style.opacity=1}
-    L1.cv.style.cursor=f<0?"default":"pointer";
-    if(still)draw1(6);
-  }
-}
-L1.cv.addEventListener("pointermove",pick);
-L1.cv.addEventListener("pointerdown",pick);
-L1.cv.addEventListener("pointerleave",()=>{hover=-1;tip.style.opacity=0;if(still)draw1(6)});
-
-/* LOOP 2 · una década de escuchas (36 s) */
-const L2=setup("c2"),T2=36,R2=rng(21);
-const years=[2018,2019,2020,2021,2022,2023,2024,2025,2026];
-const hrs=[12,37,52,64,88,120,95,70,45]; // ejemplo
-const rings=years.map((y,i)=>({y,dir:i%2?-1:1,k:1+(i%2),p:R2()*TAU,
-  dots:Array.from({length:10+Math.round(hrs[i]/6)},()=>({a:R2()*TAU,s:.4+R2()*.6,g:Math.floor(R2()*6)}))}));
-function draw2(t){
-  const {ctx,w,h}=L2;ctx.clearRect(0,0,w,h);
-  const s=Math.min(w,h),cx=w/2,cy=h/2,n=rings.length;
-  const ph=(t%T2)/T2, fade=1-sm(cl((ph-.94)/.06)), pos=ph/.94*n;
-  const cur=Math.min(n-1,Math.floor(pos));
-  rings.forEach((g,i)=>{
-    const R=s*(.14+.34*i/(n-1));
-    const lit=sm(cl(pos-i))*fade;
-    ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.lineWidth=i===cur?1.5:1;
-    ctx.strokeStyle=i===cur&&fade>.5?C.ink:`rgba(112,112,112,${.25+.35*lit})`;ctx.stroke();
-    g.dots.forEach(d=>{
-      const a=d.a+g.p+g.dir*TAU*t/T2*g.k;
-      const r=s*.007+s*.012*d.s*hrs[i]/120;
-      ctx.beginPath();ctx.arc(cx+Math.cos(a)*R,cy+Math.sin(a)*R,r,0,TAU);
-      ctx.fillStyle=lit>.5?G[d.g]:C.gray;ctx.globalAlpha=lit>.5?1:.5;ctx.fill();ctx.globalAlpha=1;
-    });
-  });
-  ctx.fillStyle=C.ink;ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.font=`${Math.round(s*.065)}px "Instrument Serif",Georgia,serif`;
-  ctx.globalAlpha=.4+.6*fade;ctx.fillText(years[cur],cx,cy);ctx.globalAlpha=1;
-}
-
-/* LOOP 3 · ritmo semanal (propuesta ilustrativa) */
-const L3=setup("c3"),days=["L","M","X","J","V","S","D"];
-function draw3(t){
-  const {ctx,w,h}=L3;ctx.clearRect(0,0,w,h);
-  const left=38,right=16,top=24,bottom=28,gapX=8,gapY=4;
-  const cellW=(w-left-right-gapX*6)/7,cellH=(h-top-bottom-gapY*23)/24;
-  ctx.textAlign="center";ctx.textBaseline="middle";ctx.font='14px "Instrument Serif",Georgia,serif';ctx.fillStyle=C.ink;
-  days.forEach((day,d)=>ctx.fillText(day,left+d*(cellW+gapX)+cellW/2,10));
-  ctx.textAlign="right";ctx.font='10px "Instrument Serif",Georgia,serif';ctx.fillStyle="#aaa";
-  [0,6,12,18].forEach(hour=>ctx.fillText(String(hour).padStart(2,"0")+"h",left-8,top+hour*(cellH+gapY)+cellH/2));
-  for(let hour=0;hour<24;hour++)for(let day=0;day<7;day++){
-    const seed=(day*17+hour*11+day*hour*3)%29;
-    const strength=seed<8?.12:seed<17?.34:seed<24?.62:.95;
-    const color=G[(day+Math.floor(hour/4))%G.length];
-    ctx.globalAlpha=.18+strength*.82;ctx.fillStyle=color;
-    const x=left+day*(cellW+gapX),y=top+hour*(cellH+gapY);
-    ctx.beginPath();ctx.roundRect(x,y,cellW,cellH,Math.min(4,cellH/3));ctx.fill();
-  }
-  ctx.globalAlpha=1;
-}
-
-function frame(ms){const t=ms/1000;draw1(t);draw2(t);draw3(t);requestAnimationFrame(frame)}
-if(still){const go=()=>{draw1(6);draw2(24);draw3(0)};go();addEventListener("resize",go);document.fonts.ready.then(go)}
-else requestAnimationFrame(frame);
-
-/* El scroll transforma la vista conjunta en una secuencia de composiciones a pantalla completa. */
-const story=document.querySelector(".visual-story");
-const pin=document.getElementById("storyPin");
-const panels=[...document.querySelectorAll(".visual-panel")];
-const overview=document.getElementById("overviewIntro");
-const overviewTitles=document.getElementById("overviewTitles");
-const copy=document.getElementById("storyCopy");
-const scrollHint=document.getElementById("scrollHint");
-const connector=document.getElementById("connector");
-const connectorDot=document.getElementById("connectorDot");
-const connectionSvg=document.getElementById("connections");
-const storyNumber=document.getElementById("storyNumber");
-const storyTitle=document.getElementById("storyTitle");
-const storyDescription=document.getElementById("storyDescription");
-const storyNote=document.getElementById("storyNote");
-const stories=[
-  {number:"COMPOSICIÓN 01 / 03",title:"Un universo de artistas",description:"Cada círculo es un artista. Explora su nombre, género y minutos de escucha.",note:"Datos de ejemplo · la exportación real de Spotify aún está pendiente."},
-  {number:"COMPOSICIÓN 02 / 03",title:"Anillos por año",description:"Una propuesta para observar cómo cambian las escuchas a lo largo del tiempo.",note:"Visualización provisional · periodo y valores por validar."},
-  {number:"COMPOSICIÓN 03 / 03",title:"Un ritmo semanal",description:"Una propuesta para descubrir en qué momentos de la semana aparece la música.",note:"Visualización provisional · requiere fechas y horas de la exportación."}
-];
-let lastStory=-2, scrollQueued=false;
-const mix=(a,b,t)=>a+(b-a)*t;
-function clamp01(v){return Math.max(0,Math.min(1,v))}
-function smooth(t){return t*t*(3-2*t)}
-function overviewLayout(index,w,h,mobile){
-  const scale=mobile ? .27 : .29;
-  return{x:(index-1)*w*.315,y:0,s:scale,o:.96};
-}
-function stateLayout(state,index,w,h){
-  if(index===state)return{x:0,y:0,s:1,o:1};
-  return{x:index<state?-w*.39:w*.39,y:0,s:.19,o:0};
-}
-function curveBetween(a,b){
-  const bend=Math.max(42,Math.abs(b.x-a.x)*.22);
-  const direction=b.x>=a.x?1:-1;
-  return "M "+a.x+" "+a.y+" C "+(a.x+direction*bend)+" "+(a.y-bend*.7)+", "+(b.x-direction*bend)+" "+(b.y-bend*.7)+", "+b.x+" "+b.y;
-}
-function updateStory(){
-  scrollQueued=false;
-  const rect=story.getBoundingClientRect();
-  const travel=Math.max(1,story.offsetHeight-pin.clientHeight);
-  const progress=clamp01(-rect.top/travel);
-  const w=pin.clientWidth,h=pin.clientHeight,mobile=w<700;
-  connectionSvg.setAttribute("viewBox","0 0 "+w+" "+h);
-  const introEnd=.105, expandEnd=.18;
-  let route=0, expand=0;
-  if(progress>introEnd){
-    expand=clamp01((progress-introEnd)/(expandEnd-introEnd));
-    route=clamp01((progress-expandEnd)/(1-expandEnd))*2;
-  }
-  const nearest=progress<=introEnd?-1:Math.min(2,Math.round(route));
-  if(nearest!==lastStory){
-    lastStory=nearest;
-    if(nearest<0){
-      copy.style.opacity="0";
-    }else{
-      const story=stories[nearest];
-      storyNumber.textContent=story.number;
-      storyTitle.textContent=story.title;
-      storyDescription.textContent=story.description;
-      storyNote.textContent=story.note;
-      copy.style.opacity="1";
-    }
-  }
-  overview.style.opacity=String(1-clamp01((progress-.035)/.10));
-  overviewTitles.style.opacity=String(1-clamp01((progress-.055)/.10));
-  scrollHint.style.opacity=String(1-clamp01((progress-.075)/.035));
-  let layoutNow=[];
-  panels.forEach((panel,index)=>{
-    let layout;
-    if(progress<=introEnd){
-      layout=overviewLayout(index,w,h,mobile);
-    }else if(progress<expandEnd){
-      const from=overviewLayout(index,w,h,mobile),to=stateLayout(0,index,w,h);
-      const t=still?(expand<.5?0:1):smooth(expand);
-      layout={x:mix(from.x,to.x,t),y:mix(from.y,to.y,t),s:mix(from.s,to.s,t),o:mix(from.o,to.o,t)};
-      const fadeOut=smooth(clamp01((expand-.04)/.38));
-      if(index===0)layout.o=smooth(clamp01((expand-.48)/.48));
-      else layout.o=1-fadeOut;
-    }else{
-      const state=Math.min(1,Math.floor(route)),fraction=route-state;
-      const toState=Math.min(2,state+1);
-      const t=still?(fraction<.5?0:1):smooth(fraction);
-      const from=stateLayout(state,index,w,h),to=stateLayout(toState,index,w,h);
-      layout={x:mix(from.x,to.x,t),y:mix(from.y,to.y,t),s:mix(from.s,to.s,t),o:mix(from.o,to.o,t)};
-      const active=Math.min(1,Math.floor(route)),stepFraction=route-active,next=active+1;
-      if(stepFraction>0){
-        if(index===active)layout.o=1-smooth(clamp01((stepFraction-.12)/.38));
-        else if(index===next)layout.o=smooth(clamp01((stepFraction-.55)/.38));
-        else layout.o=0;
-      }else layout.o=index===active?1:0;
-    }
-    layoutNow.push(layout);
-    panel.style.transform="translate3d("+layout.x+"px,"+layout.y+"px,0) scale("+layout.s+")";
-    panel.style.opacity=String(layout.o);
-    panel.setAttribute("aria-hidden",String(layout.o<.02));
-    panel.style.zIndex=String(Math.round(layout.s*10)+1);
-    const interactive=progress>introEnd&&layout.s>.96;
-    panel.classList.toggle("is-current",interactive);
-  });
-  const center=i=>({x:w/2+layoutNow[i].x,y:h/2+layoutNow[i].y});
-  let pathData;
-  if(progress<=introEnd){
-    const p0=center(0),p1=center(1),p2=center(2);
-    pathData=curveBetween(p0,p1)+" "+curveBetween(p1,p2).replace(/^M [^ ]+ [^ ]+ /,"");
-    connectorDot.setAttribute("cx",mix(p0.x,p1.x,.5));
-    connectorDot.setAttribute("cy",mix(p0.y,p1.y,.5));
-  }else{
-    const active=Math.min(1,Math.floor(route)),next=active+1;
-    const a=center(active),b=center(next),fraction=route-active;
-    pathData=curveBetween(a,b);
-    connectorDot.setAttribute("cx",mix(a.x,b.x,still?(fraction<.5?0:1):fraction));
-    connectorDot.setAttribute("cy",mix(a.y,b.y,still?(fraction<.5?0:1):fraction));
-  }
-  connector.setAttribute("d",pathData);
-  connector.style.strokeDashoffset=String(-progress*260);
-}
-function requestStoryUpdate(){
-  if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateStory)}
-}
-addEventListener("scroll",requestStoryUpdate,{passive:true});
-addEventListener("resize",requestStoryUpdate);
-requestStoryUpdate();</script>
+<script src="script.js"></script>
 </body>
 </html>
+
 
