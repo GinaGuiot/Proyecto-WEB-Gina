@@ -18,7 +18,7 @@ Establecer un protocolo de trabajo continuo para el proyecto usando los archivos
 1. Al iniciar cada sesión, leer primero este log.md y después los archivos de definición disponibles.
 2. Respetar las definiciones y criterios del proyecto.
 3. No modificar archivos de definición sin consultar antes.
-4. Al cerrar cada sesión, añadir una entrada con cambios, decisiones, incidencias y próximos pasos.
+4. Al cerrar cada sesión, añadir una entrada con cambios, decisiones, verificaciones, incidencias y próximos pasos.
 5. Mantener el historial acumulativo; no sustituir entradas anteriores.
 
 ### Pendiente
@@ -70,7 +70,6 @@ Dejar actualizadas en GitHub las fichas de contexto e instrucciones con las deci
 - Elegir o ajustar las composiciones 2 y 3 a partir de los datos disponibles.
 - Publicar la web final en la raíz configurada para GitHub Pages y comprobar la URL.
 
-
 ## Sesión — 2026-11-24 (publicación de la web CHROMA)
 
 ### Objetivo
@@ -87,7 +86,6 @@ Sustituir la página inicial del repositorio por la web CHROMA y mantener actual
 - URL de GitHub Pages: https://ginaguiot.github.io/Proyecto-WEB-Gina/
 - Las visualizaciones todavía usan datos de ejemplo; su validación depende de la exportación real de Spotify.
 
-
 ## Sesión — 2026-11-24 (fichas de los loops)
 
 ### Cambios realizados
@@ -98,7 +96,6 @@ Sustituir la página inicial del repositorio por la web CHROMA y mantener actual
 ### Verificación
 - Los dos archivos están creados en la raíz del repositorio.
 
-
 ## Sesión — 2026-11-25 (ajuste de la introducción)
 
 ### Cambios realizados
@@ -106,7 +103,6 @@ Sustituir la página inicial del repositorio por la web CHROMA y mantener actual
 
 ### Verificación
 - El cambio quedó publicado en index.html de main.
-
 
 ## Sesión — 2026-11-25 (actualización del recorrido visual)
 
@@ -120,7 +116,6 @@ Sustituir la página inicial del repositorio por la web CHROMA y mantener actual
 ### Verificación
 - El flujo de publicación de GitHub Pages se comprobará tras los cambios.
 
-
 ## Sesión — 2026-11-25 (reparación de las composiciones)
 
 ### Incidencia y corrección
@@ -130,7 +125,6 @@ Sustituir la página inicial del repositorio por la web CHROMA y mantener actual
 ### Verificación
 - Publicación de GitHub Pages pendiente de finalizar.
 
-
 ## Sesión — 2026-11-25 (ajuste de visibilidad y panorámica)
 
 ### Cambios realizados
@@ -138,7 +132,6 @@ Sustituir la página inicial del repositorio por la web CHROMA y mantener actual
 - Ocultadas las composiciones inactivas cuando una se despliega a pantalla completa.
 - Añadida una transición por desvanecimiento para que no se superpongan dos gráficos; la línea de conexión conserva la continuidad del recorrido.
 - Actualizadas la ficha del loop 2 y la descripción del README.
-
 
 ## Sesión — 2026-11-25 (documentación consolidada)
 
@@ -155,3 +148,22 @@ Sustituir la página inicial del repositorio por la web CHROMA y mantener actual
 ### Verificación
 - Los cinco documentos actualizados se guardaron en la rama main.
 - Pendiente confirmar los enlaces y contenidos finales desde el repositorio.
+
+## Sesión — 2026-12-06 (actualización de documentación y requisitos visuales)
+
+### Objetivo
+Sustituir en GitHub la documentación anterior de CHROMA para que describa los requisitos visuales e interactivos más recientes.
+
+### Cambios realizados
+- Actualizados README.md, CONTEXT.md e INSTRUCTIONS.md con la tercera composición centrada en géneros, los anillos interactivos por año y la identidad nueva del logo principal.
+- Actualizadas las fichas de los loops para documentar la exploración por hover y clic, el detalle del artista y el recorrido vertical de sus gráficas.
+- Especificado que el texto del detalle va a la derecha, las explicaciones son pequeñas y no hay línea de fondo ni punto móvil en ese recorrido.
+- Conservados los datos como ejemplos hasta disponer de la exportación real de Spotify.
+
+### Verificación y alcance
+- Los seis documentos se sustituyen en la rama main de GitHub.
+- Esta actualización es documental; la publicación web no se ha modificado ni vuelto a comprobar en esta sesión.
+- Se mantienen intactos criterio.md, personalidad.md y SOUL.md.
+
+### Próximos pasos
+- Sincronizar la implementación web con estos requisitos y comprobar después la versión publicada en GitHub Pages.
