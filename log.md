@@ -167,3 +167,17 @@ Sustituir en GitHub la documentación anterior de CHROMA para que describa los r
 
 ### Próximos pasos
 - Sincronizar la implementación web con estos requisitos y comprobar después la versión publicada en GitHub Pages.
+
+
+## Sesión — 2026-12-06 (publicación del prototipo actual)
+
+### Cambios realizados
+- Sustituido index.html por el prototipo actual de CHROMA y conectado a style.css y script.js.
+- Actualizados style.css y script.js para servir el diseño y las interacciones del prototipo.
+- La página incluye el mapa de artistas con detalle por clic, los anillos por año y la composición de géneros.
+- Conservadas las etiquetas de datos de ejemplo hasta integrar la exportación real de Spotify.
+
+### Verificación
+- Confirmados en GitHub los archivos index.html, style.css y script.js en la rama main.
+- URL prevista de GitHub Pages: https://ginaguiot.github.io/Proyecto-WEB-Gina/.
+- No se pudo confirmar la carga de la página publicada desde esta sesión; queda pendiente verificar el despliegue de Pages.
