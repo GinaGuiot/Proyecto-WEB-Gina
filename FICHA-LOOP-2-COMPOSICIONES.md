@@ -4,40 +4,43 @@
 Presentar tres lecturas gráficas de CHROMA en una experiencia inmersiva que se explora con el scroll.
 
 ## Entrada al loop
-- El botón «Ver mi universo musical» de la portada lleva a esta sección.
-- La cabecera permanece fija con el logo pequeño arriba a la izquierda.
-- La primera vista reúne las tres composiciones en una fila horizontal.
-- A medida que se avanza con el scroll, cada composición se despliega una a una a pantalla completa.
-- Las transiciones conectan visualmente una composición con la siguiente.
-- Cuando una composición está activa, las otras dos quedan ocultas; no se ven detrás ni se superponen.
-- La visualización ocupa el lienzo completo sin marco rectangular. El texto explicativo aparece separado del lienzo.
-- En móvil, el resumen inicial también se mantiene horizontal y el contenido se ajusta al tamaño de pantalla.
+- La cabecera permanece fija con el logo pequeño.
+- Las tres composiciones se despliegan a pantalla completa una a una al continuar el scroll.
+- Las composiciones se conectan visualmente, sin una bolita que viaje entre ellas.
+- En móvil, el contenido y las interacciones se adaptan al tamaño de pantalla.
 
 ## Composición 1 · Universo de artistas
-Cada círculo representa un artista. El tamaño corresponde a los minutos de escucha y el color al género musical. Al pasar el cursor por un círculo se muestran el nombre del artista, el género y los minutos escuchados. En pantallas táctiles, la información se consulta tocando el círculo.
+Cada círculo representa un artista. El tamaño corresponde al tiempo de escucha y el color al género.
 
-**Estado:** la interacción y la composición están implementadas en la web, pero los artistas, géneros y minutos actuales son datos de ejemplo, no una exportación real.
+- Al pasar el cursor o explorar con toque se muestran artista, género y minutos.
+- Al hacer clic se abre el loop detallado del artista.
+- El loop detallado contiene pequeñas composiciones de trayectoria y se recorre verticalmente con scroll.
+- Las gráficas se colocan a la izquierda y todo el texto a la derecha.
+- Las escenas se conectan en vertical; se omiten la línea de fondo y el punto móvil.
+- Las explicaciones de las gráficas son pequeñas y dejan visible la composición.
 
-## Composición 2 · Anillos por año
-Propuesta de anillos concéntricos para observar cambios en las escuchas a lo largo del tiempo.
+**Datos:** los artistas, géneros y minutos del prototipo son ejemplos, no datos reales.
 
-**Estado:** la versión publicada es exploratoria y utiliza datos ilustrativos. Confirmar el periodo, las variables y la escala con la exportación antes de considerarla definitiva.
+## Composición 2 · Años de escucha
+Anillos concéntricos, uno por año. Al pasar el ratón o hacer clic en un anillo se abre la información completa del año, como escucha total, artistas y género predominante.
 
-## Composición 3 · Ritmo semanal
-Propuesta de matriz que cruza días de la semana y horas del día para explorar momentos de escucha.
+**Datos:** el periodo y los valores son provisionales y deben verificarse con la exportación real.
 
-**Estado:** la versión publicada es una muestra generada con valores ilustrativos. Validarla solo si la exportación incluye marcas de fecha y hora suficientes.
+## Composición 3 · Géneros musicales
+Una composición artística centrada, en continuidad con la paleta y las formas de las otras vistas. Los círculos grandes de color representan géneros y el tamaño expresa el tiempo de escucha. Las formas claras de menor tamaño representan artistas dentro de cada género, sin bolas negras.
+
+Al explorar un círculo se muestran el nombre del género y su resumen de escucha.
 
 ## Criterios de aceptación
-- La primera vista presenta las tres composiciones en horizontal.
-- El scroll despliega las composiciones una a una y ofrece una transición conectada.
-- Solo se ve la composición activa durante cada vista individual.
-- El lienzo no aparece encerrado en un rectángulo.
-- La cabecera conserva el logo pequeño durante todo el loop.
-- La primera composición permite consultar artista, género y minutos mediante cursor o toque.
-- Las propuestas 2 y 3 y todos los datos provisionales se identifican como ejemplos hasta validarse.
+- El scroll recorre las tres composiciones principales de forma individual.
+- No aparece la bolita móvil de transición en las composiciones principales.
+- Cada vista conserva la identidad cromática y formal de CHROMA.
+- Los elementos interactivos muestran información comprensible.
+- El detalle de artista tiene texto a la derecha, gráficas a la izquierda y avance vertical por scroll.
+- La tercera composición queda centrada y comunica los géneros visualmente.
+- Los datos provisionales están marcados como ejemplo.
 - La experiencia se adapta a móvil y respeta el movimiento reducido.
 
 ## Enlaces
-- Web publicada: https://ginaguiot.github.io/Proyecto-WEB-Gina/
+- Web: https://ginaguiot.github.io/Proyecto-WEB-Gina/
 - Repositorio: https://github.com/GinaGuiot/Proyecto-WEB-Gina
