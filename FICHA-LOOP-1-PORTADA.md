@@ -4,32 +4,28 @@
 Presentar CHROMA y conducir a la persona hacia su universo musical.
 
 ## Contenido
-- Cabecera fija con el símbolo pequeño del logo: seis barras de color sin letras, arriba a la izquierda.
-- Logo principal CHROMA en grande.
-- Introducción breve y general: CHROMA convierte hábitos personales de escucha musical en una identidad visual.
+- Cabecera fija con el símbolo pequeño del logo: seis barras de color sin letras.
+- Logo principal CHROMA.
+- Introducción breve sobre la transformación de hábitos de escucha en identidad visual.
 - Botón «Ver mi universo musical».
 - Firma «by Gina Guiot Martí» y periodo «2026–2027».
 
-## Recorrido y comportamiento
-Este es el primer loop. El botón «Ver mi universo musical» desplaza la página hasta el segundo loop, donde se presentan las composiciones. La portada se adapta a escritorio y móvil.
+## Recorrido
+Este es el primer loop. El botón «Ver mi universo musical» desplaza la página hasta el segundo loop, donde se presentan las tres composiciones. La portada se adapta a escritorio y móvil.
 
-## Logo y movimiento
-- Las letras CHROMA permanecen estáticas y alineadas sobre una base recta.
-- Las barras de color se mantienen ancladas a esa base.
-- Solo cambia ligeramente la altura de cada barra desde su parte superior.
+## Logo
+- La palabra CHROMA tiene una tipografía sans ancha y de mayor tamaño, acorde con la identidad del símbolo.
+- El color de las letras coincide con el color de fondo.
+- Las barras de color mantienen su presencia y animación; el texto conserva su forma estable.
 - El logo pequeño no lleva letras y permanece en la cabecera.
 
-## Estilo
-Instrument Serif, fondo grafito, texto claro y barras naranja, amarillo lima, verde, azul, magenta y rojo.
-
 ## Criterios de aceptación
-- La portada explica brevemente la idea de CHROMA sin explicar una visualización específica.
-- El logo grande es el elemento principal.
-- La animación no mueve las letras ni la base.
+- La portada presenta brevemente la idea de CHROMA.
+- El logo principal mantiene el carácter visual de las barras y da más presencia a la palabra.
 - «Ver mi universo musical» lleva al segundo loop.
-- Se respeta la preferencia del sistema por reducir el movimiento.
+- La composición se adapta a móvil y respeta la preferencia del sistema por reducir el movimiento.
 - El periodo 2018–2026 se confirma con la exportación antes de tratarlo como definitivo.
 
 ## Enlaces
-- Web publicada: https://ginaguiot.github.io/Proyecto-WEB-Gina/
+- Web: https://ginaguiot.github.io/Proyecto-WEB-Gina/
 - Repositorio: https://github.com/GinaGuiot/Proyecto-WEB-Gina
