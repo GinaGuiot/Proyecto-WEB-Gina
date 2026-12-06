@@ -1,58 +1,46 @@
 # CONTEXT · CHROMA
-Última actualización: 25/11/2026
+Última actualización: 06/12/2026
 
 ## La pregunta
-¿Cómo pueden transformarse los hábitos de escucha musical de una persona en una identidad visual mediante el color, las formas y la visualización de datos?
+¿Cómo pueden transformarse los hábitos personales de escucha musical en una identidad visual mediante color, formas y visualización de datos?
 
 ## El proyecto
-CHROMA convierte los datos personales de escucha de Spotify en una identidad visual. El color identifica géneros musicales y las formas representan artistas, tiempo y patrones de escucha.
+CHROMA es una web de exploración visual de hábitos musicales. El color identifica géneros y las formas expresan artistas, tiempo de escucha y patrones.
 
 ## Los datos
 - Fuente prevista: exportación personal de Spotify.
-- Variables de interés: artista, género musical, fecha y hora de escucha y minutos escuchados, cuando estén disponibles.
-- La web presenta el periodo 2018–2026; confirmar que la exportación real cubre ese intervalo.
-- Las visualizaciones actuales usan datos ilustrativos. No presentarlos como resultados de la escucha personal.
+- Variables de interés: artista, género, fecha y hora de escucha y minutos escuchados, si están disponibles.
+- El prototipo emplea artistas, géneros, minutos y años de ejemplo. No son resultados reales de escucha.
+- No afirmar conclusiones personales hasta integrar y revisar la exportación real.
+- Confirmar el periodo temporal y los campos disponibles antes de validar las visualizaciones.
 
 ## Identidad visual
-- Tipografía: Instrument Serif.
-- Fondo grafito, texto claro y acentos cromáticos naranja, amarillo lima, verde, azul, magenta y rojo.
-- El logo pequeño, compuesto por las seis barras sin letras, permanece arriba a la izquierda en la cabecera fija.
-- El logo grande CHROMA aparece en la portada. Las letras permanecen estáticas y alineadas sobre una base recta; solo cambia suavemente la altura de las barras desde su parte superior.
+- Fondo grafito y texto claro con acentos cromáticos vivos.
+- El logo principal conserva el símbolo de barras de color y cambia solo la palabra CHROMA: tipografía sans ancha, de mayor tamaño y color igual al fondo.
+- El logo pequeño de la cabecera está formado por las seis barras cromáticas.
+- Las animaciones respetan la preferencia del sistema por movimiento reducido.
 
-## Estructura de la experiencia
-La web tiene dos loops de scroll:
-
-1. **Portada y presentación:** logo grande, introducción general de CHROMA y botón «Ver mi universo musical». El texto de bienvenida introduce el proyecto sin describir una visualización concreta.
-2. **Composiciones:** primero se ven las tres propuestas juntas en una fila horizontal. Con el scroll, cada una se despliega progresivamente a pantalla completa y conecta con la siguiente. La composición activa se muestra sola; las otras no quedan visibles detrás. La barra superior conserva el logo pequeño durante el recorrido.
-
-La página respeta la preferencia del sistema por reducir el movimiento y se adapta a pantallas pequeñas.
+## Experiencia
+La página tiene una portada y una zona inmersiva con tres composiciones. El scroll despliega cada composición a pantalla completa. Las composiciones principales se conectan sin una bolita que viaje entre ellas.
 
 ## Composiciones
 ### 1. Universo de artistas
-Cada círculo representa un artista. El tamaño depende de los minutos de escucha y el color representa el género musical. Al pasar el cursor por un círculo se muestran artista, género y minutos; en dispositivos táctiles se puede consultar tocándolo.
+Cada círculo representa a un artista; el color corresponde al género y el tamaño al tiempo de escucha. Al pasar el cursor se muestra artista, género y minutos. Al hacer clic se abre una historia detallada del artista.
 
-### 2. Anillos por año — propuesta provisional
-Anillos concéntricos para explorar cambios en las escuchas a lo largo del tiempo. La versión actual es exploratoria y emplea datos de ejemplo. Confirmar periodo, variables y escala con la exportación antes de tratarla como definitiva.
+La historia incluye tres pequeñas composiciones gráficas sobre la escucha por año, canciones y horas. Se recorren verticalmente con scroll, igual que las vistas principales. Los gráficos se sitúan a la izquierda; el texto del loop, en el lado derecho, con explicaciones breves que no tapan las gráficas. La historia no lleva línea de fondo ni punto móvil entre escenas.
 
-### 3. Ritmo semanal — propuesta provisional
-Matriz que cruza días de la semana y horas del día. La versión actual emplea valores ilustrativos. Solo se podrá validar si la exportación incluye marcas de fecha y hora suficientes.
+### 2. Años de escucha
+Anillos concéntricos para explorar la actividad por año. Al pasar el ratón o hacer clic en un anillo se abre la información completa de ese año. Periodo, valores y lectura siguen pendientes de validación con los datos reales.
 
-Las propuestas 2 y 3 siguen pendientes de validación. La paleta de géneros también debe confirmarse con los datos reales.
-
-## Decisiones
-- El proyecto se llama CHROMA.
-- Spotify es la fuente de datos prevista.
-- El recorrido tiene dos loops: portada y composiciones.
-- La web contiene tres composiciones gráficas; primero aparecen juntas en horizontal y después se exploran una a una con scroll.
-- Instrument Serif y las dos versiones del logo forman parte de la identidad visual.
+### 3. Géneros musicales
+Composición artística centrada en círculos grandes de color. El tamaño representa el tiempo de escucha por género; formas interiores claras representan artistas, sin bolas negras. Al explorar un género se muestran sus datos de ejemplo.
 
 ## Web y repositorio
-- Web publicada: https://ginaguiot.github.io/Proyecto-WEB-Gina/
-- Repositorio: https://github.com/GinaGuiot/Proyecto-WEB-Gina
-- La web se publica con GitHub Pages desde la rama main.
+- Web publicada: [GitHub Pages](https://ginaguiot.github.io/Proyecto-WEB-Gina/)
+- Repositorio: [GinaGuiot/Proyecto-WEB-Gina](https://github.com/GinaGuiot/Proyecto-WEB-Gina)
+- La dirección de Pages es la publicada del proyecto; comprobar el despliegue tras subir cambios de código.
 
-## Estado y próximos pasos
-- Portada, navegación por scroll y tres visualizaciones exploratorias publicadas.
-- Los nombres, géneros, minutos y patrones siguen siendo ejemplos hasta integrar y validar la exportación real.
-- Confirmar el periodo y los campos de la exportación de Spotify.
-- Validar las propuestas 2 y 3, y definir la paleta de géneros a partir de los datos disponibles.
+## Próximos pasos
+- Integrar y revisar la exportación real de Spotify.
+- Confirmar el periodo y las variables disponibles.
+- Ajustar las escalas y validar los detalles de las tres composiciones con esos datos.
