@@ -1,22 +1,26 @@
 # Ficha de inicio · Universo CHROMA
 
 ## Secuencia de entrada
-- La pantalla comienza con el color grafito actual y sin texto ni controles.
-- El logo CHROMA aparece solo y se mueve con energía por la pantalla hasta quedar centrado.
-- Mientras el logo se estabiliza, aparecen formas y colores de la paleta cromática.
-- Las formas reaccionan al movimiento del ratón y laten con un pulso visual musical.
-- Logo y formas se congelan durante dos segundos; luego desaparecen.
-- El fondo queda vacío unos segundos.
-- Aparece «entra en el universo» en la tipografía de cuerpo, con una flecha y una instrucción breve para hacer scroll.
+- La pantalla comienza con el color grafito actual.
+- El logo aparece centrado y las formas cromáticas se agrupan a su alrededor.
+- Los colores se superponen y generan nuevas mezclas, con formas redondas, suaves y geométricas.
+- El movimiento responde al cursor y al pulso visual musical, sin hacer girar el logo rápidamente ni dispersar puntos por toda la pantalla.
+- Logo y universo se congelan durante dos segundos; luego desaparecen.
+- El fondo permanece vacío unos segundos.
+- Aparece «entra en el universo» en la tipografía de cuerpo, con indicación para hacer scroll.
+
+## Transición de entrada
+Al comenzar el scroll, el mensaje se desvanece mientras la primera visualización nace en pequeño en el centro y se amplía. Esta transición usa el mismo lenguaje de túnel que las vistas posteriores.
 
 ## Al volver al inicio
-Después de recorrer las composiciones hacia abajo, el usuario puede volver a la portada mediante scroll hacia arriba. El logo permanece en el centro y las formas vuelven a reaccionar al cursor.
+Después de recorrer las composiciones hacia abajo, el usuario puede volver a la portada mediante scroll hacia arriba. El logo permanece en el centro y las formas responden al cursor.
 
 ## Criterios de aceptación
 - La animación inicia sin clic ni sonido obligatorio.
+- La portada presenta una composición cromática unificada, no una nube aleatoria de puntos.
 - La palabra del logo conserva su tipografía ancha y el color del fondo.
 - El movimiento intenso se pausa si el sistema solicita reducir animaciones.
-- El texto de entrada aparece solo después de la secuencia del logo.
+- El mensaje aparece después de la secuencia del logo.
 - La portada se adapta a pantallas pequeñas.
 
 ## Enlaces
