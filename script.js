@@ -336,6 +336,7 @@ const storyNumber=document.getElementById("storyNumber");
 const storyTitle=document.getElementById("storyTitle");
 const storyDescription=document.getElementById("storyDescription");
 const storyNote=document.getElementById("storyNote");
+const storyPrompt=document.getElementById("storyPrompt");
 const stories=[
   {number:"COMPOSICIÓN 01 / 03",title:"Un universo de artistas",description:"Cada círculo es un artista. Explora su nombre, género y minutos de escucha, y haz clic en uno para abrir su historia.",note:"Datos de ejemplo · la exportación real de Spotify aún está pendiente."},
   {number:"COMPOSICIÓN 02 / 03",title:"Anillos por año",description:"Cada anillo es un año. Pasa el ratón o haz clic en uno para abrir toda la información de ese año.",note:"Visualización provisional · periodo y valores por validar."},
@@ -363,7 +364,8 @@ function updateStory(){
   const rect=story.getBoundingClientRect();
   const travel=Math.max(1,story.offsetHeight-pin.clientHeight);
   const progress=clamp01(-rect.top/travel);
-  const route=progress*3;
+  const entry=clamp01(progress/.055);
+  const route=clamp01((progress-.055)/.945)*3;
   const active=Math.min(2,Math.floor(route));
   const localActive=progress>=1?1:route-active;
   const current=stories[active];
@@ -376,16 +378,16 @@ function updateStory(){
   }
   overview.style.opacity="0";
   overviewTitles.style.opacity="0";
-  scrollHint.style.opacity=String(1-smooth(clamp01(localActive/.12)));
+  storyPrompt.style.opacity=String(1-smooth(entry));
+  scrollHint.style.opacity=String(1-smooth(clamp01((localActive-.03)/.12)));
   panels.forEach((panel,index)=>{
-    let local=route-index;
+    const local=route-index;
     let scale=.16,opacity=0;
-    if(index===2&&progress>=1)local=1;
     if(local>=0&&local<=1){
       const grow=smooth(clamp01(local/.66));
       const exit=index===2&&progress>=1?0:smooth(clamp01((local-.87)/.13));
       scale=.16+.84*grow;
-      opacity=1-exit;
+      opacity=(index===0?entry:1)*(1-exit);
     }
     const interactive=index===active&&local>=0&&local<.97;
     panel.style.transform="translate3d(0,0,0) scale("+scale+")";
@@ -394,7 +396,7 @@ function updateStory(){
     panel.setAttribute("aria-hidden",String(opacity<.02));
     panel.classList.toggle("is-current",interactive);
   });
-  const copyIn=smooth(clamp01(localActive/.12));
+  const copyIn=smooth(clamp01(localActive/.12))*entry;
   const copyOut=active===2&&progress>=1?1:1-smooth(clamp01((localActive-.82)/.12));
   copy.style.opacity=String(copyIn*copyOut);
   connector.setAttribute("d","");
@@ -406,19 +408,35 @@ addEventListener("scroll",requestStoryUpdate,{passive:true});
 addEventListener("resize",requestStoryUpdate);
 requestStoryUpdate();
 
-/* INTRO · logo cinético y universo interactivo */
+
+/* INTRO · universo de formas superpuestas */
 const introScene=document.getElementById("inicio");
 const introCanvas=document.getElementById("introCanvas");
 const introCtx=introCanvas.getContext("2d");
 const introLogo=document.getElementById("introLogo");
 const enterPrompt=document.getElementById("enterPrompt");
 const introPalette=["#ff9500","#dfff00","#00f51a","#087df5","#ef00d8","#ff080d","#f2f0ec"];
-const introRand=rng(391);
-const introShapes=Array.from({length:148},(_,i)=>({
-  x:introRand(),y:introRand(),r:3+introRand()*15,
-  color:introPalette[i%introPalette.length],phase:introRand()*TAU,
-  speed:.15+introRand()*.8,shape:i%4,alpha:.25+introRand()*.62
+const introRand=rng(391),unitRows=[
+  {y:-.34,n:3},{y:-.22,n:5},{y:-.10,n:6},{y:.02,n:7},{y:.14,n:6},{y:.26,n:5},{y:.38,n:3}
+];
+const introShapes=[];
+unitRows.forEach((row,ri)=>Array.from({length:row.n},(_,j)=>{
+  introShapes.push({
+    x:(j-(row.n-1)/2)*.12+(introRand()-.5)*.018,y:row.y+(introRand()-.5)*.025,
+    r:.073+introRand()*.022,color:introPalette[(ri+j)%6],phase:introRand()*TAU,
+    speed:.18+introRand()*.34,shape:(ri+j)%4,alpha:.6+introRand()*.3,
+    delay:.45+Math.abs(row.y)*1.45+introRand()*.25
+  });
 }));
+for(let i=0;i<42;i++){
+  const angle=introRand()*TAU,rad=Math.sqrt(introRand());
+  introShapes.push({
+    x:Math.cos(angle)*rad*.53,y:Math.sin(angle)*rad*.43,
+    r:.012+introRand()*.035,color:introPalette[i%introPalette.length],phase:introRand()*TAU,
+    speed:.25+introRand()*.65,shape:i%4,alpha:.35+introRand()*.45,
+    delay:.7+introRand()*1.5
+  });
+}
 let introPointer=null,introHasLeft=window.scrollY>window.innerHeight*.48;
 const introStart=performance.now();
 function fitIntro(){
@@ -440,68 +458,71 @@ function drawIntro(ms){
   if(away)introHasLeft=true;
   document.body.classList.toggle("show-header",away);
   introScene.classList.toggle("returning",returning);
-  const w=introCanvas.clientWidth,h=introCanvas.clientHeight;
+  const w=introCanvas.clientWidth,h=introCanvas.clientHeight,unit=Math.min(w,h);
   let shapeAlpha=0,logoAlpha=0,sceneTime=t,prompt=false,freeze=false;
   if(returning){
     shapeAlpha=1;logoAlpha=1;sceneTime=ms/1000;prompt=true;
   }else if(still){
-    if(t<3.1){shapeAlpha=1;logoAlpha=1;sceneTime=0;freeze=true}
-    else if(t<3.8){shapeAlpha=1-smooth(clamp01((t-3.1)/.7));logoAlpha=shapeAlpha;sceneTime=0;freeze=true}
-    else{prompt=t>5.8}
+    if(t<3.8){shapeAlpha=1;logoAlpha=1;sceneTime=0;freeze=true}
+    else if(t<4.5){shapeAlpha=1-smooth(clamp01((t-3.8)/.7));logoAlpha=shapeAlpha;sceneTime=0;freeze=true}
+    else{prompt=t>6.5}
   }else{
-    if(t>=.45&&t<6.9){
-      logoAlpha=t<6.2?1:1-smooth(clamp01((t-6.2)/.7));
-      shapeAlpha=t<1.1?0:smooth(clamp01((t-1.1)/1.5))*(t<6.2?1:1-smooth(clamp01((t-6.2)/.7)));
-      freeze=t>=4.2&&t<6.2;
-      if(freeze)sceneTime=4.2;
+    if(t>=.45&&t<6.6){
+      logoAlpha=t<5.9?1:1-smooth(clamp01((t-5.9)/.7));
+      shapeAlpha=t<.8?0:smooth(clamp01((t-.8)/2.3))*(t<5.9?1:1-smooth(clamp01((t-5.9)/.7)));
+      freeze=t>=3.9&&t<5.9;
+      if(freeze)sceneTime=3.9;
     }
-    prompt=t>=9.3;
+    prompt=t>=9;
   }
   enterPrompt.classList.toggle("visible",prompt);
   introLogo.style.opacity=String(logoAlpha);
   introLogo.classList.toggle("still",freeze||returning);
   if(returning){
     introLogo.style.transform="translate3d(-50%,-50%,0) scale(1)";
-  }else if(t<4.2&&!still&&t>=.45){
-    const p=clamp01((t-.45)/3.75),fall=1-smooth(p);
-    const dx=(Math.sin(t*3.7)*.34+Math.sin(t*8.1)*.08)*w*fall;
-    const dy=(Math.cos(t*4.9)*.29+Math.sin(t*9.3)*.07)*h*fall;
-    const turns=720*fall+Math.sin(t*5.2)*34*fall;
-    const scale=.62+.38*smooth(p)+Math.sin(t*7.1)*.14*fall;
-    introLogo.style.transform="translate3d(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px),0) rotate("+turns+"deg) scale("+scale+")";
+  }else if(t<3.9&&!still&&t>=.45){
+    const p=smooth(clamp01((t-.45)/3.45));
+    const drift=(1-p);
+    const bob=Math.sin(t*2.4)*7*drift;
+    const turn=Math.sin(t*1.8)*3.5*drift;
+    const scale=.9+.1*p+.012*Math.sin(t*2.2)*drift;
+    introLogo.style.transform="translate3d(-50%,calc(-50% + "+bob+"px),0) rotate("+turn+"deg) scale("+scale+")";
   }else{
     introLogo.style.transform="translate3d(-50%,-50%,0) scale(1)";
   }
   introCtx.clearRect(0,0,w,h);
   if(shapeAlpha>.005){
     const beat=still&&!returning ? .5 : .5+.5*Math.sin(sceneTime*TAU*(96/60));
+    introCtx.globalCompositeOperation="screen";
     introShapes.forEach((p,i)=>{
-      const drift=freeze?0:1;
-      let x=p.x*w+Math.sin(sceneTime*p.speed+p.phase)*w*.028*drift;
-      let y=p.y*h+Math.cos(sceneTime*p.speed*.82+p.phase)*h*.035*drift;
-      if(introPointer&&!freeze){
-        const dx=introPointer.x-x,dy=introPointer.y-y,d=Math.hypot(dx,dy),pull=Math.exp(-d/Math.max(80,w*.22))*.17;
-        x+=dx*pull;y+=dy*pull;
-      }
-      const pulse=1+beat*.22*Math.sin(p.phase+i*.11);
-      const r=p.r*pulse;
+      const appear=freeze?1:smooth(clamp01((sceneTime-p.delay)/.7));
+      if(appear<=.001)return;
+      const parallax=introPointer&&!freeze?((introPointer.x-w/2)/w)*unit*.035:0;
+      const wave=freeze?0:Math.sin(sceneTime*p.speed+p.phase)*unit*.012;
+      const x=w/2+p.x*unit+parallax+wave;
+      const y=h*.5+p.y*unit+(freeze?0:Math.cos(sceneTime*p.speed*.78+p.phase)*unit*.014);
+      const pull=introPointer&&!freeze?Math.exp(-Math.hypot(introPointer.x-x,introPointer.y-y)/Math.max(90,unit*.3))*.055:0;
+      const px=x+(introPointer?introPointer.x-x:0)*pull;
+      const py=y+(introPointer?introPointer.y-y:0)*pull;
+      const pulse=1+beat*.1*Math.sin(p.phase+i*.13);
+      const r=unit*p.r*pulse*appear;
       introCtx.globalAlpha=p.alpha*shapeAlpha;
-      introCtx.fillStyle=p.color;
-      introCtx.strokeStyle=p.color;
+      introCtx.fillStyle=p.color;introCtx.strokeStyle=p.color;
       if(p.shape===0){
-        const grad=introCtx.createRadialGradient(x-r*.25,y-r*.3,1,x,y,r*1.35);
-        grad.addColorStop(0,p.color);grad.addColorStop(1,"rgba(40,40,40,0)");
-        introCtx.fillStyle=grad;introCtx.beginPath();introCtx.arc(x,y,r*1.35,0,TAU);introCtx.fill();
+        const grad=introCtx.createRadialGradient(px-r*.28,py-r*.32,1,px,py,r);
+        grad.addColorStop(0,p.color);grad.addColorStop(.76,p.color);grad.addColorStop(1,"rgba(40,40,40,0)");
+        introCtx.fillStyle=grad;introCtx.beginPath();introCtx.arc(px,py,r,0,TAU);introCtx.fill();
       }else if(p.shape===1){
-        introCtx.lineWidth=1+(i%3);
-        introCtx.beginPath();introCtx.arc(x,y,r*(1.15+beat*.16),0,TAU);introCtx.stroke();
+        introCtx.lineWidth=Math.max(1,unit*.0025);
+        introCtx.beginPath();introCtx.ellipse(px,py,r*1.12,r*.8,p.phase+sceneTime*p.speed*.08,0,TAU);introCtx.stroke();
       }else if(p.shape===2){
-        introCtx.beginPath();introCtx.moveTo(x,y-r);introCtx.lineTo(x+r,y);introCtx.lineTo(x,y+r);introCtx.lineTo(x-r,y);introCtx.closePath();introCtx.fill();
+        introCtx.beginPath();introCtx.moveTo(px,py-r);introCtx.bezierCurveTo(px+r*.9,py-r*.65,px+r,py+r*.25,px,py+r);introCtx.bezierCurveTo(px-r,py+r*.25,px-r*.9,py-r*.65,px,py-r);introCtx.fill();
       }else{
-        introCtx.save();introCtx.translate(x,y);introCtx.rotate(p.phase+sceneTime*p.speed*.25);
-        introCtx.beginPath();introCtx.roundRect(-r*1.6,-r*.42,r*3.2,r*.84,r*.42);introCtx.fill();introCtx.restore();
+        introCtx.save();introCtx.translate(px,py);introCtx.rotate(p.phase+sceneTime*p.speed*.08);
+        introCtx.beginPath();introCtx.roundRect(-r*1.25,-r*.52,r*2.5,r*1.04,r*.5);introCtx.fill();introCtx.restore();
       }
     });
+    introCtx.globalCompositeOperation="source-over";
   }
   introCtx.globalAlpha=1;
   requestAnimationFrame(drawIntro);
