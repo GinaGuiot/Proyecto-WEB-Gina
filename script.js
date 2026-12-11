@@ -203,14 +203,15 @@ function openArtist(i){
   aLast=-2;
   artistEl.classList.add("on");artistEl.inert=false;artistEl.setAttribute("aria-hidden","false");artistEl.scrollTop=0;
   document.documentElement.style.overflow="hidden";
-  document.getElementById("aBack").focus({preventScroll:true});
+  artistEl.focus({preventScroll:true});
   updateArtist();
 }
 function closeArtist(){
   cur=null;aOv=1;artistEl.classList.remove("on");artistEl.inert=true;artistEl.setAttribute("aria-hidden","true");
   document.documentElement.style.overflow="";
+  requestStoryUpdate();
 }
-document.getElementById("aBack").addEventListener("click",closeArtist);
+artistEl.addEventListener("click",e=>{if(e.target.closest("#aIntro,#aCopy,#aTitles,#aHint"))return;closeArtist()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)closeArtist()});
 L1.cv.addEventListener("click",e=>{pick(e);if(hover>=0)openArtist(hover)});
 
@@ -362,76 +363,41 @@ function updateStory(){
   const rect=story.getBoundingClientRect();
   const travel=Math.max(1,story.offsetHeight-pin.clientHeight);
   const progress=clamp01(-rect.top/travel);
-  const w=pin.clientWidth,h=pin.clientHeight,mobile=w<700;
-  connectionSvg.setAttribute("viewBox","0 0 "+w+" "+h);
-  const introEnd=.105, expandEnd=.18;
-  let route=0, expand=0;
-  if(progress>introEnd){
-    expand=clamp01((progress-introEnd)/(expandEnd-introEnd));
-    route=clamp01((progress-expandEnd)/(1-expandEnd))*2;
+  const route=progress*3;
+  const active=Math.min(2,Math.floor(route));
+  const localActive=progress>=1?1:route-active;
+  const current=stories[active];
+  if(active!==lastStory){
+    lastStory=active;
+    storyNumber.textContent=current.number;
+    storyTitle.textContent=current.title;
+    storyDescription.textContent=current.description;
+    storyNote.textContent=current.note;
   }
-  const nearest=progress<=introEnd?-1:Math.min(2,Math.round(route));
-  if(nearest!==lastStory){
-    lastStory=nearest;
-    if(nearest<0){
-      copy.style.opacity="0";
-    }else{
-      const story=stories[nearest];
-      storyNumber.textContent=story.number;
-      storyTitle.textContent=story.title;
-      storyDescription.textContent=story.description;
-      storyNote.textContent=story.note;
-      copy.style.opacity="1";
-    }
-  }
-  overview.style.opacity=String(1-clamp01((progress-.035)/.10));
-  overviewTitles.style.opacity=String(1-clamp01((progress-.055)/.10));
-  scrollHint.style.opacity=String(1-clamp01((progress-.075)/.035));
-  let layoutNow=[];
+  overview.style.opacity="0";
+  overviewTitles.style.opacity="0";
+  scrollHint.style.opacity=String(1-smooth(clamp01(localActive/.12)));
   panels.forEach((panel,index)=>{
-    let layout;
-    if(progress<=introEnd){
-      layout=overviewLayout(index,w,h,mobile);
-    }else if(progress<expandEnd){
-      const from=overviewLayout(index,w,h,mobile),to=stateLayout(0,index,w,h);
-      const t=still?(expand<.5?0:1):smooth(expand);
-      layout={x:mix(from.x,to.x,t),y:mix(from.y,to.y,t),s:mix(from.s,to.s,t),o:mix(from.o,to.o,t)};
-      const fadeOut=smooth(clamp01((expand-.04)/.38));
-      if(index===0)layout.o=smooth(clamp01((expand-.48)/.48));
-      else layout.o=1-fadeOut;
-    }else{
-      const state=Math.min(1,Math.floor(route)),fraction=route-state;
-      const toState=Math.min(2,state+1);
-      const t=still?(fraction<.5?0:1):smooth(fraction);
-      const from=stateLayout(state,index,w,h),to=stateLayout(toState,index,w,h);
-      layout={x:mix(from.x,to.x,t),y:mix(from.y,to.y,t),s:mix(from.s,to.s,t),o:mix(from.o,to.o,t)};
-      const active=Math.min(1,Math.floor(route)),stepFraction=route-active,next=active+1;
-      if(stepFraction>0){
-        if(index===active)layout.o=1-smooth(clamp01((stepFraction-.12)/.38));
-        else if(index===next)layout.o=smooth(clamp01((stepFraction-.55)/.38));
-        else layout.o=0;
-      }else layout.o=index===active?1:0;
+    let local=route-index;
+    let scale=.16,opacity=0;
+    if(index===2&&progress>=1)local=1;
+    if(local>=0&&local<=1){
+      const grow=smooth(clamp01(local/.66));
+      const exit=index===2&&progress>=1?0:smooth(clamp01((local-.87)/.13));
+      scale=.16+.84*grow;
+      opacity=1-exit;
     }
-    layoutNow.push(layout);
-    panel.style.transform="translate3d("+layout.x+"px,"+layout.y+"px,0) scale("+layout.s+")";
-    panel.style.opacity=String(layout.o);
-    panel.setAttribute("aria-hidden",String(layout.o<.02));
-    panel.style.zIndex=String(Math.round(layout.s*10)+1);
-    const interactive=progress>introEnd&&layout.s>.96;
+    const interactive=index===active&&local>=0&&local<.97;
+    panel.style.transform="translate3d(0,0,0) scale("+scale+")";
+    panel.style.opacity=String(opacity);
+    panel.style.zIndex=String(index===active?10:1);
+    panel.setAttribute("aria-hidden",String(opacity<.02));
     panel.classList.toggle("is-current",interactive);
   });
-  const center=i=>({x:w/2+layoutNow[i].x,y:h/2+layoutNow[i].y});
-  let pathData;
-  if(progress<=introEnd){
-    const p0=center(0),p1=center(1),p2=center(2);
-    pathData=curveBetween(p0,p1)+" "+curveBetween(p1,p2).replace(/^M [^ ]+ [^ ]+ /,"");
-  }else{
-    const active=Math.min(1,Math.floor(route)),next=active+1;
-    const a=center(active),b=center(next),fraction=route-active;
-    pathData=curveBetween(a,b);
-  }
-  connector.setAttribute("d",pathData);
-  connector.style.strokeDashoffset=String(-progress*260);
+  const copyIn=smooth(clamp01(localActive/.12));
+  const copyOut=active===2&&progress>=1?1:1-smooth(clamp01((localActive-.82)/.12));
+  copy.style.opacity=String(copyIn*copyOut);
+  connector.setAttribute("d","");
 }
 function requestStoryUpdate(){
   if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateStory)}
@@ -439,3 +405,105 @@ function requestStoryUpdate(){
 addEventListener("scroll",requestStoryUpdate,{passive:true});
 addEventListener("resize",requestStoryUpdate);
 requestStoryUpdate();
+
+/* INTRO · logo cinético y universo interactivo */
+const introScene=document.getElementById("inicio");
+const introCanvas=document.getElementById("introCanvas");
+const introCtx=introCanvas.getContext("2d");
+const introLogo=document.getElementById("introLogo");
+const enterPrompt=document.getElementById("enterPrompt");
+const introPalette=["#ff9500","#dfff00","#00f51a","#087df5","#ef00d8","#ff080d","#f2f0ec"];
+const introRand=rng(391);
+const introShapes=Array.from({length:148},(_,i)=>({
+  x:introRand(),y:introRand(),r:3+introRand()*15,
+  color:introPalette[i%introPalette.length],phase:introRand()*TAU,
+  speed:.15+introRand()*.8,shape:i%4,alpha:.25+introRand()*.62
+}));
+let introPointer=null,introHasLeft=window.scrollY>window.innerHeight*.48;
+const introStart=performance.now();
+function fitIntro(){
+  const d=Math.min(devicePixelRatio||1,2),w=introCanvas.clientWidth,h=introCanvas.clientHeight;
+  introCanvas.width=Math.round(w*d);introCanvas.height=Math.round(h*d);
+  introCtx.setTransform(d,0,0,d,0,0);
+}
+new ResizeObserver(fitIntro).observe(introCanvas);
+fitIntro();
+introScene.addEventListener("pointermove",e=>{
+  const r=introScene.getBoundingClientRect();
+  introPointer={x:e.clientX-r.left,y:e.clientY-r.top};
+});
+introScene.addEventListener("pointerleave",()=>introPointer=null);
+function drawIntro(ms){
+  const t=(ms-introStart)/1000;
+  const returning=introHasLeft&&window.scrollY<window.innerHeight*.18;
+  const away=window.scrollY>window.innerHeight*.48;
+  if(away)introHasLeft=true;
+  document.body.classList.toggle("show-header",away);
+  introScene.classList.toggle("returning",returning);
+  const w=introCanvas.clientWidth,h=introCanvas.clientHeight;
+  let shapeAlpha=0,logoAlpha=0,sceneTime=t,prompt=false,freeze=false;
+  if(returning){
+    shapeAlpha=1;logoAlpha=1;sceneTime=ms/1000;prompt=true;
+  }else if(still){
+    if(t<3.1){shapeAlpha=1;logoAlpha=1;sceneTime=0;freeze=true}
+    else if(t<3.8){shapeAlpha=1-smooth(clamp01((t-3.1)/.7));logoAlpha=shapeAlpha;sceneTime=0;freeze=true}
+    else{prompt=t>5.8}
+  }else{
+    if(t>=.45&&t<6.9){
+      logoAlpha=t<6.2?1:1-smooth(clamp01((t-6.2)/.7));
+      shapeAlpha=t<1.1?0:smooth(clamp01((t-1.1)/1.5))*(t<6.2?1:1-smooth(clamp01((t-6.2)/.7)));
+      freeze=t>=4.2&&t<6.2;
+      if(freeze)sceneTime=4.2;
+    }
+    prompt=t>=9.3;
+  }
+  enterPrompt.classList.toggle("visible",prompt);
+  introLogo.style.opacity=String(logoAlpha);
+  introLogo.classList.toggle("still",freeze||returning);
+  if(returning){
+    introLogo.style.transform="translate3d(-50%,-50%,0) scale(1)";
+  }else if(t<4.2&&!still&&t>=.45){
+    const p=clamp01((t-.45)/3.75),fall=1-smooth(p);
+    const dx=(Math.sin(t*3.7)*.34+Math.sin(t*8.1)*.08)*w*fall;
+    const dy=(Math.cos(t*4.9)*.29+Math.sin(t*9.3)*.07)*h*fall;
+    const turns=720*fall+Math.sin(t*5.2)*34*fall;
+    const scale=.62+.38*smooth(p)+Math.sin(t*7.1)*.14*fall;
+    introLogo.style.transform="translate3d(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px),0) rotate("+turns+"deg) scale("+scale+")";
+  }else{
+    introLogo.style.transform="translate3d(-50%,-50%,0) scale(1)";
+  }
+  introCtx.clearRect(0,0,w,h);
+  if(shapeAlpha>.005){
+    const beat=still&&!returning ? .5 : .5+.5*Math.sin(sceneTime*TAU*(96/60));
+    introShapes.forEach((p,i)=>{
+      const drift=freeze?0:1;
+      let x=p.x*w+Math.sin(sceneTime*p.speed+p.phase)*w*.028*drift;
+      let y=p.y*h+Math.cos(sceneTime*p.speed*.82+p.phase)*h*.035*drift;
+      if(introPointer&&!freeze){
+        const dx=introPointer.x-x,dy=introPointer.y-y,d=Math.hypot(dx,dy),pull=Math.exp(-d/Math.max(80,w*.22))*.17;
+        x+=dx*pull;y+=dy*pull;
+      }
+      const pulse=1+beat*.22*Math.sin(p.phase+i*.11);
+      const r=p.r*pulse;
+      introCtx.globalAlpha=p.alpha*shapeAlpha;
+      introCtx.fillStyle=p.color;
+      introCtx.strokeStyle=p.color;
+      if(p.shape===0){
+        const grad=introCtx.createRadialGradient(x-r*.25,y-r*.3,1,x,y,r*1.35);
+        grad.addColorStop(0,p.color);grad.addColorStop(1,"rgba(40,40,40,0)");
+        introCtx.fillStyle=grad;introCtx.beginPath();introCtx.arc(x,y,r*1.35,0,TAU);introCtx.fill();
+      }else if(p.shape===1){
+        introCtx.lineWidth=1+(i%3);
+        introCtx.beginPath();introCtx.arc(x,y,r*(1.15+beat*.16),0,TAU);introCtx.stroke();
+      }else if(p.shape===2){
+        introCtx.beginPath();introCtx.moveTo(x,y-r);introCtx.lineTo(x+r,y);introCtx.lineTo(x,y+r);introCtx.lineTo(x-r,y);introCtx.closePath();introCtx.fill();
+      }else{
+        introCtx.save();introCtx.translate(x,y);introCtx.rotate(p.phase+sceneTime*p.speed*.25);
+        introCtx.beginPath();introCtx.roundRect(-r*1.6,-r*.42,r*3.2,r*.84,r*.42);introCtx.fill();introCtx.restore();
+      }
+    });
+  }
+  introCtx.globalAlpha=1;
+  requestAnimationFrame(drawIntro);
+}
+requestAnimationFrame(drawIntro);
