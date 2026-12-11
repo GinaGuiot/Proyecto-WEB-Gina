@@ -196,3 +196,17 @@ Sustituir en GitHub la documentación anterior de CHROMA para que describa los r
 - Actualizados index.html, style.css y script.js en main.
 - Actualizados README.md, CONTEXT.md, INSTRUCTIONS.md y las dos fichas de loops.
 - La vista de GitHub Pages no se pudo abrir desde la sesión; queda pendiente confirmar el despliegue visual.
+
+
+## Sesión — 2026-12-11 (ajuste de la portada y el túnel de entrada)
+
+### Cambios realizados
+- Sustituida la portada de movimiento disperso por una composición de formas cromáticas superpuestas alrededor del logo, con respuesta al cursor y pulso visual.
+- Añadido el fundido entre «entra en el universo» y la primera visualización al iniciar el scroll.
+- Unificadas las transiciones de las tres visualizaciones: cada una crece desde el centro hasta pantalla completa.
+- Actualizadas las fichas para describir la nueva referencia visual y el recorrido continuo.
+
+### Verificación y alcance
+- Actualizados index.html, style.css y script.js en main.
+- Actualizados README.md, CONTEXT.md, INSTRUCTIONS.md y las dos fichas de loops.
+- Los archivos están confirmados en GitHub; la vista renderizada no se pudo abrir desde la sesión.
