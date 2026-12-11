@@ -1,45 +1,27 @@
-# Ficha de scroll 2 · Universo musical y composiciones
+# Ficha de recorrido · Composiciones
 
-## Propósito
-Presentar tres lecturas gráficas de CHROMA en una experiencia inmersiva que se explora con el scroll.
+## Secuencia
+Al hacer scroll desde «entra en el universo», aparece primero la composición de artistas, luego la de años y finalmente la de géneros. Cada una nace pequeña en el centro y se amplía hasta ocupar la pantalla. El recorrido inverso permite volver a la portada.
 
-## Entrada al loop
-- La cabecera permanece fija con el logo pequeño.
-- Las tres composiciones se despliegan a pantalla completa una a una al continuar el scroll.
-- Las composiciones se conectan visualmente, sin una bolita que viaje entre ellas.
-- En móvil, el contenido y las interacciones se adaptan al tamaño de pantalla.
+## 1 · Universo de artistas
+- La nube conserva sus círculos, colores y movimiento actuales.
+- Al explorar un círculo se ve la información general de artista, género y minutos.
+- Al hacer clic, la historia del artista aparece en una capa transparente sobre la nube, que permanece visible en el fondo.
+- La historia tiene tres composiciones gráficas apiladas y conectadas verticalmente; se recorren mediante scroll.
+- El texto se ubica a la derecha y las gráficas a la izquierda.
+- Un clic fuera del texto cierra el detalle y vuelve a la nube. No hay un botón «Volver».
 
-## Composición 1 · Universo de artistas
-Cada círculo representa un artista. El tamaño corresponde al tiempo de escucha y el color al género.
+## 2 · Años de escucha
+Se conservan los anillos por año y la interacción actual: pasar el ratón o hacer clic en un anillo abre la información correspondiente.
 
-- Al pasar el cursor o explorar con toque se muestran artista, género y minutos.
-- Al hacer clic se abre el loop detallado del artista.
-- El loop detallado contiene pequeñas composiciones de trayectoria y se recorre verticalmente con scroll.
-- Las gráficas se colocan a la izquierda y todo el texto a la derecha.
-- Las escenas se conectan en vertical; se omiten la línea de fondo y el punto móvil.
-- Las explicaciones de las gráficas son pequeñas y dejan visible la composición.
+## 3 · Géneros musicales
+Se conserva la composición centrada de círculos grandes cromáticos; el tamaño representa el tiempo de escucha por género.
 
-**Datos:** los artistas, géneros y minutos del prototipo son ejemplos, no datos reales.
+## Movimiento y adaptación
+La portada y los gráficos responden al cursor. El pulso de la portada es visual y sigue un tempo constante; el sitio no inicia audio automáticamente. La experiencia se adapta a móvil y reduce el movimiento si así lo indica el sistema.
 
-## Composición 2 · Años de escucha
-Anillos concéntricos, uno por año. Al pasar el ratón o hacer clic en un anillo se abre la información completa del año, como escucha total, artistas y género predominante.
-
-**Datos:** el periodo y los valores son provisionales y deben verificarse con la exportación real.
-
-## Composición 3 · Géneros musicales
-Una composición artística centrada, en continuidad con la paleta y las formas de las otras vistas. Los círculos grandes de color representan géneros y el tamaño expresa el tiempo de escucha. Las formas claras de menor tamaño representan artistas dentro de cada género, sin bolas negras.
-
-Al explorar un círculo se muestran el nombre del género y su resumen de escucha.
-
-## Criterios de aceptación
-- El scroll recorre las tres composiciones principales de forma individual.
-- No aparece la bolita móvil de transición en las composiciones principales.
-- Cada vista conserva la identidad cromática y formal de CHROMA.
-- Los elementos interactivos muestran información comprensible.
-- El detalle de artista tiene texto a la derecha, gráficas a la izquierda y avance vertical por scroll.
-- La tercera composición queda centrada y comunica los géneros visualmente.
-- Los datos provisionales están marcados como ejemplo.
-- La experiencia se adapta a móvil y respeta el movimiento reducido.
+## Datos
+Los datos visibles son de ejemplo hasta integrar y validar la exportación real de Spotify.
 
 ## Enlaces
 - Web: https://ginaguiot.github.io/Proyecto-WEB-Gina/
