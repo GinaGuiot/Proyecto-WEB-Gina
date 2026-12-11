@@ -1,30 +1,23 @@
-# Ficha de scroll 1 · Portada y presentación
+# Ficha de inicio · Universo CHROMA
 
-## Propósito
-Presentar CHROMA y conducir a la persona hacia su universo musical.
+## Secuencia de entrada
+- La pantalla comienza con el color grafito actual y sin texto ni controles.
+- El logo CHROMA aparece solo y se mueve con energía por la pantalla hasta quedar centrado.
+- Mientras el logo se estabiliza, aparecen formas y colores de la paleta cromática.
+- Las formas reaccionan al movimiento del ratón y laten con un pulso visual musical.
+- Logo y formas se congelan durante dos segundos; luego desaparecen.
+- El fondo queda vacío unos segundos.
+- Aparece «entra en el universo» en la tipografía de cuerpo, con una flecha y una instrucción breve para hacer scroll.
 
-## Contenido
-- Cabecera fija con el símbolo pequeño del logo: seis barras de color sin letras.
-- Logo principal CHROMA.
-- Introducción breve sobre la transformación de hábitos de escucha en identidad visual.
-- Botón «Ver mi universo musical».
-- Firma «by Gina Guiot Martí» y periodo «2026–2027».
-
-## Recorrido
-Este es el primer loop. El botón «Ver mi universo musical» desplaza la página hasta el segundo loop, donde se presentan las tres composiciones. La portada se adapta a escritorio y móvil.
-
-## Logo
-- La palabra CHROMA tiene una tipografía sans ancha y de mayor tamaño, acorde con la identidad del símbolo.
-- El color de las letras coincide con el color de fondo.
-- Las barras de color mantienen su presencia y animación; el texto conserva su forma estable.
-- El logo pequeño no lleva letras y permanece en la cabecera.
+## Al volver al inicio
+Después de recorrer las composiciones hacia abajo, el usuario puede volver a la portada mediante scroll hacia arriba. El logo permanece en el centro y las formas vuelven a reaccionar al cursor.
 
 ## Criterios de aceptación
-- La portada presenta brevemente la idea de CHROMA.
-- El logo principal mantiene el carácter visual de las barras y da más presencia a la palabra.
-- «Ver mi universo musical» lleva al segundo loop.
-- La composición se adapta a móvil y respeta la preferencia del sistema por reducir el movimiento.
-- El periodo 2018–2026 se confirma con la exportación antes de tratarlo como definitivo.
+- La animación inicia sin clic ni sonido obligatorio.
+- La palabra del logo conserva su tipografía ancha y el color del fondo.
+- El movimiento intenso se pausa si el sistema solicita reducir animaciones.
+- El texto de entrada aparece solo después de la secuencia del logo.
+- La portada se adapta a pantallas pequeñas.
 
 ## Enlaces
 - Web: https://ginaguiot.github.io/Proyecto-WEB-Gina/
