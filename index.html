@@ -16,17 +16,16 @@
   </a>
 </header>
 
-<div class="hero" id="inicio">
-  <div class="logo big" role="img" aria-label="CHROMA">
+<section class="intro-sequence" id="inicio" aria-label="Introducción al universo CHROMA">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div class="logo big" id="introLogo" role="img" aria-label="CHROMA">
     <b>C</b><b>H</b><b>R</b><b>O</b><b>M</b><b>A</b>
   </div>
-  <div class="intro">
-    <h1>Tu música también tiene color.</h1>
-    <p>CHROMA convierte mis hábitos de escucha de Spotify, de 2018 a 2026, en una identidad visual. Cada escucha forma parte de un paisaje visual que refleja mi relación personal con la música.</p>
-    <a class="btn" href="#composiciones">Ver mi universo musical <span aria-hidden="true">↓</span></a>
+  <div class="enter-prompt" id="enterPrompt" aria-live="polite">
+    <p>entra en el universo</p>
+    <div class="scroll-cue"><span>desliza para descubrir</span><i aria-hidden="true">↓</i></div>
   </div>
-  <footer><span>by Gina Guiot Martí</span><span>2026–2027</span></footer>
-</div>
+</section>
 
 <section class="visual-story" id="composiciones" aria-label="Tres composiciones que se despliegan al hacer scroll">
   <div class="story-pin" id="storyPin">
@@ -65,10 +64,9 @@
   </div>
 </section>
 
-<aside id="artist" role="dialog" aria-modal="true" aria-label="Historia de un artista" aria-hidden="true" inert>
+<aside id="artist" role="dialog" aria-modal="true" aria-label="Historia de un artista" aria-hidden="true" inert tabindex="-1">
   <div class="a-story" id="aStory">
     <div class="a-pin" id="aPin">
-      <button class="back" id="aBack" type="button">← Volver</button>
       <div class="overview-intro" id="aIntro">
         <p class="story-kicker">Mi trayectoria con este artista</p>
         <h2 id="aName"></h2>
