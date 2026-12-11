@@ -181,3 +181,18 @@ Sustituir en GitHub la documentación anterior de CHROMA para que describa los r
 - Confirmados en GitHub los archivos index.html, style.css y script.js en la rama main.
 - URL prevista de GitHub Pages: https://ginaguiot.github.io/Proyecto-WEB-Gina/.
 - No se pudo confirmar la carga de la página publicada desde esta sesión; queda pendiente verificar el despliegue de Pages.
+
+
+## Sesión — 2026-12-11 (nueva portada y recorrido de CHROMA)
+
+### Cambios realizados
+- Sustituida la portada editorial por una introducción cinética de logo y universo cromático, con respuesta al ratón y pulso visual.
+- Añadida la secuencia de pausa, desaparición, fondo vacío y mensaje «entra en el universo».
+- Reorganizado el scroll para presentar las visualizaciones de una en una, desde pequeño en el centro hasta pantalla completa, con recorrido inverso.
+- Convertido el detalle de artista en una capa sobre la nube. Un clic fuera del texto la cierra.
+- Actualizadas las fichas del proyecto para describir la nueva experiencia.
+
+### Verificación y alcance
+- Actualizados index.html, style.css y script.js en main.
+- Actualizados README.md, CONTEXT.md, INSTRUCTIONS.md y las dos fichas de loops.
+- La vista de GitHub Pages no se pudo abrir desde la sesión; queda pendiente confirmar el despliegue visual.
