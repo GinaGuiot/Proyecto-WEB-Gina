@@ -8,14 +8,14 @@ CHROMA transforma hábitos personales de escucha musical en composiciones de col
 - Fondo grafito y texto claro.
 - Instrument Serif para el texto de cuerpo y Unbounded, más ancha, para la palabra CHROMA del logo.
 - Acentos cromáticos naranja, lima, verde, azul, magenta y rojo.
-- La portada construye un universo visual de formas animadas que responde al cursor y pulsa con un ritmo visual.
+- La portada se inspira en la superposición de formas y colores de Vila Viniteca, de Hey Studio. Las formas se agrupan alrededor del logo, se mezclan visualmente y responden al cursor con movimiento contenido y un pulso rítmico.
 
-## Recorrido de la web
-1. Al abrir, aparece el logo animado sobre el fondo liso. Las formas y colores se suman mientras el logo se estabiliza.
-2. El logo y el universo quedan quietos durante dos segundos y desaparecen.
-3. La pantalla permanece vacía unos segundos y muestra «entra en el universo» junto con una indicación de scroll.
-4. Con el desplazamiento, cada una de las tres visualizaciones aparece pequeña en el centro y crece hasta ocupar la pantalla.
-5. El recorrido se puede invertir con scroll. Al volver a la portada después de entrar, el logo permanece centrado y el universo reacciona al ratón.
+## Recorrido
+1. Al abrir, el logo aparece en el centro mientras se construye a su alrededor un universo de formas cromáticas.
+2. Logo y formas quedan quietos durante dos segundos, desaparecen y dejan el fondo vacío unos segundos.
+3. Aparece «entra en el universo» con una indicación de scroll.
+4. Al desplazarse, el mensaje se funde con la primera composición, que nace pequeña en el centro y crece a pantalla completa. El mismo túnel se repite para artistas, años y géneros.
+5. El recorrido es reversible. Al volver arriba, se muestra el logo centrado con formas que reaccionan al cursor.
 
 ## Composiciones
 ### 1. Universo de artistas
