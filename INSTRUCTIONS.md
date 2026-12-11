@@ -1,55 +1,25 @@
 # INSTRUCTIONS · CHROMA
 
-## Logo y portada
+## Portada animada
+- Al abrir la página, empieza sobre el fondo grafito sin controles ni texto.
+- El logo aparece solo, se mueve con energía por la pantalla y termina centrado.
+- Mientras se estabiliza, surgen formas y colores de la paleta de CHROMA.
+- Las formas responden al movimiento del ratón y pulsan con un ritmo visual musical.
+- Una vez centrados el logo y el universo, todo permanece quieto durante dos segundos, desaparece y deja el fondo vacío unos segundos.
+- Después aparece «entra en el universo», con la tipografía de cuerpo y una pista visual para hacer scroll.
+- Al regresar al inicio tras haber explorado, el logo está centrado y las formas siguen respondiendo al cursor.
 
-QUIERO: Mantener la identidad de CHROMA y dar más presencia a la palabra del logo principal.
+## Recorrido por scroll
+- Las visualizaciones aparecen en este orden: artistas, años y géneros.
+- Cada visualización nace pequeña en el centro y crece hasta llenar la pantalla.
+- El scroll en ambas direcciones permite recorrer las tres visualizaciones y volver a la portada.
+- La segunda composición de anillos por año y la tercera de géneros mantienen su diseño e interacciones actuales.
 
-SERÁ BUENO SI:
-- Solo cambia la tipografía de la palabra CHROMA: es más grande, ancha y sans, sin perder la estética del símbolo.
-- El color de las letras coincide con el color de fondo.
-- Las barras conservan la paleta cromática y el movimiento propio del logo.
-- El símbolo pequeño de seis barras permanece en la cabecera fija.
+## Universo de artistas
+- La primera composición conserva la nube de artistas y la información general al explorar cada círculo.
+- Al hacer clic en un círculo, se muestra la historia detallada encima de la composición; la nube sigue visible al fondo.
+- Las tres visualizaciones del detalle avanzan verticalmente mediante scroll.
+- Un clic fuera del texto del detalle cierra la vista y devuelve a la composición; no se exige un botón «Volver».
 
-## Recorrido principal
-
-QUIERO: Tres composiciones musicales conectadas por scroll, con una interacción clara en cada una.
-
-SERÁ BUENO SI:
-- Las vistas principales se despliegan una a una con scroll.
-- La transición no incluye una bolita viajando de una composición a otra.
-- El diseño se adapta a móvil y respeta la preferencia por movimiento reducido.
-
-## 1. Universo de artistas
-
-- Cada círculo representa un artista; tamaño y color expresan tiempo de escucha y género.
-- Al pasar el cursor se muestra la información general: artista, género y minutos de escucha.
-- Al hacer clic se abre un loop detallado con pequeñas composiciones gráficas de su trayectoria.
-- Las visualizaciones del detalle avanzan verticalmente con scroll, como las composiciones principales.
-- En el detalle, las gráficas se conectan visualmente en vertical; no hay línea de fondo ni punto móvil entre escenas.
-- Todo el texto del detalle está a la derecha; las gráficas quedan a la izquierda.
-- El texto explicativo de cada gráfica es pequeño y no la tapa.
-
-## 2. Años de escucha
-
-- La segunda composición muestra anillos por año.
-- Al pasar el ratón o hacer clic en un anillo se abre la información de ese año.
-- Los años, valores y etiquetas de ejemplo se identifican como provisionales hasta revisar la exportación.
-
-## 3. Géneros musicales
-
-- La tercera composición se centra en los géneros y mantiene la estética cromática y formal de las otras dos.
-- La composición queda centrada en la pantalla.
-- Los círculos grandes de color representan géneros; su tamaño comunica el tiempo de escucha.
-- Las formas pequeñas interiores representan artistas con tratamiento claro y gráfico, sin bolas negras.
-- Al explorar un género se abre información de resumen.
-
-## Datos y transparencia
-
-- No presentar nombres, géneros, años, minutos o tendencias de ejemplo como datos reales.
-- Mantener la etiqueta de ejemplo hasta integrar y revisar los datos de Spotify.
-- Validar el periodo, las variables y las escalas antes de sacar conclusiones.
-
-## Publicación
-
-- Repositorio: [GinaGuiot/Proyecto-WEB-Gina](https://github.com/GinaGuiot/Proyecto-WEB-Gina)
-- Web: [GitHub Pages](https://ginaguiot.github.io/Proyecto-WEB-Gina/)
+## Transparencia
+Los datos de ejemplo se identifican como provisionales hasta integrar la exportación real de Spotify. No atribuir géneros, tiempos o tendencias a la escucha personal sin verificarlos.
